@@ -78,7 +78,10 @@
   th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600;
        padding: 6px 4px; border-bottom: 1px solid var(--line); }
   td { padding: 9px 4px; border-bottom: 1px solid #edf2f7; }
-  th.n, td.n { text-align: right; } td.pts { font-weight: 700; }
+  th.n, td.n { text-align: right; white-space: nowrap; padding-left: 8px; } td.pts { font-weight: 700; }
+  th { white-space: nowrap; }
+  td:nth-child(2) { width: 100%; word-break: break-word; }
+  td .d { color: var(--muted); font-size: 12px; }
   tr.first td { background: #fff8e1; }
   .winner { text-align: center; padding: 14px; border-radius: 12px; background: #fff8e1; margin-bottom: 12px; }
   .winner .big { font-size: 20px; font-weight: 700; margin-top: 4px; }
@@ -207,7 +210,7 @@ async function init() {
   if (configured) {
     sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const { data, error } = await sb.from(TABLE).select("data").eq("id", ROW_ID).maybeSingle();
-    if (error) { setSync(false, "Keine Verbindung – nur lokal"); loadLocal(); }
+    if (error) { console.error(error); setSync(false, "Keine Verbindung: " + (error.message || error.code)); loadLocal(); }
     else {
       if (data && data.data && data.data.players) { state = data.data; normalize(); }
       else await save();
@@ -233,7 +236,7 @@ async function save() {
   try { localStorage.setItem("eisstock2027", JSON.stringify(state)); } catch (e) {}
   if (sb) {
     const { error } = await sb.from(TABLE).upsert({ id: ROW_ID, data: state, updated_at: new Date().toISOString() });
-    if (error) { setSync(false, "Speichern fehlgeschlagen – bitte Netz prüfen"); toast("Nicht gespeichert"); }
+    if (error) { console.error(error); setSync(false, "Speichern fehlgeschlagen: " + (error.message || error.code)); toast("Nicht gespeichert"); }
     else if (!online) setSync(true, "Live – alle sehen denselben Stand");
   }
 }
@@ -345,19 +348,15 @@ function funFacts() {
   const add = (icon, title, who, detail) => facts.push({ icon, title, who, detail });
   const tp = (r, t) => esc(teamPlayers(r, t));
 
-  // Team mit dem höchsten Score in einem Spiel
-  let hi = null;
-  games.forEach(x => [[x.g.a, x.g.sa, x.g.sb], [x.g.b, x.g.sb, x.g.sa]].forEach(([t, own, opp]) => {
-    if (!hi || own > hi.own || (own === hi.own && own - opp > hi.own - hi.opp)) hi = { ...x, t, own, opp };
-  }));
-  if (hi) add("🎯", "Höchster Score in einer Partie", tp(hi.r, hi.t), `${hi.own}:${hi.opp} in Runde ${hi.ri + 1}`);
-
-  // Höchster Sieg (größter Abstand)
+  // Höchster Sieg: größter Abstand, bei Gleichstand der höhere Score (z. B. 4:0 vor 3:0)
   let big = null;
-  games.forEach(x => { const d = Math.abs(x.g.sa - x.g.sb); if (d > 0 && (!big || d > big.d)) big = { ...x, d }; });
+  games.forEach(x => {
+    const d = Math.abs(x.g.sa - x.g.sb), hiS = Math.max(x.g.sa, x.g.sb);
+    if (d > 0 && (!big || d > big.d || (d === big.d && hiS > big.hiS))) big = { ...x, d, hiS };
+  });
   if (big) {
     const w = big.g.sa > big.g.sb ? big.g.a : big.g.b, l = w === big.g.a ? big.g.b : big.g.a;
-    add("💥", "Höchster Sieg", tp(big.r, w), `${Math.max(big.g.sa, big.g.sb)}:${Math.min(big.g.sa, big.g.sb)} gegen ${tp(big.r, l)}`);
+    add("💥", "Höchster Sieg", tp(big.r, w), `${big.hiS}:${Math.min(big.g.sa, big.g.sb)} gegen ${tp(big.r, l)} · Runde ${big.ri + 1}`);
   }
 
   // Serien: Siege / Niederlagen am Stück (Team innerhalb seiner Runde, in Spielreihenfolge)
@@ -406,7 +405,7 @@ function funFacts() {
   return facts;
 }
 
-const diff = r => { const d = r.plus - r.minus; return `${r.plus}:${r.minus} (${d > 0 ? "+" : ""}${d})`; };
+const diff = r => { const d = r.plus - r.minus; return `${r.plus}:${r.minus} <span class="d">${d > 0 ? "+" : ""}${d}</span>`; };
 
 /* ---------- Rendering ---------- */
 function render() { renderSetup(); renderRound(); renderStats(); }
@@ -539,11 +538,13 @@ function renderRound() {
   el.innerHTML = html;
 }
 
+const RESET_HTML = `<button class="btn danger" id="resetAll">↺ Alles zurücksetzen</button>
+  <p class="hint" style="text-align:center;margin-top:8px">Löscht alle Runden und Ergebnisse, meldet alle Spieler wieder an und setzt die Eisstöcke auf 4. Die Namen bleiben.</p>`;
 function renderStats() {
   const el = document.getElementById("statsContent");
   const anyGame = state.rounds.some(r => r.games && r.games.some(g => g.saved));
   if (!anyGame) {
-    el.innerHTML = `<div class="card empty">Sobald das erste Spiel gewertet ist, erscheint hier die Gesamtwertung.</div>`;
+    el.innerHTML = `<div class="card empty">Sobald das erste Spiel gewertet ist, erscheint hier die Gesamtwertung.</div>` + RESET_HTML;
     return;
   }
   const pt = playerTable();
@@ -567,7 +568,7 @@ function renderStats() {
       ${bt.map((x, i) => `<tr class="${i===0?"first":""}"><td>${i+1}</td><td>${esc(teamPlayers(x.r, x.t))}</td>
         <td class="n">${x.ri+1}</td><td class="n">${diff(x)}</td><td class="n pts">${x.pts}</td></tr>`).join("")}
       </table></div>
-    <button class="btn danger" id="resetAll">Alles zurücksetzen</button>`;
+    ${RESET_HTML}`;
 }
 
 /* ---------- Aktionen ---------- */
@@ -616,11 +617,14 @@ document.getElementById("roundContent").addEventListener("click", e => {
   if (b.dataset.edit !== undefined) { r.games[+b.dataset.edit].saved = false; commit(); return; }
 });
 
+function resetAll() {
+  if (!confirm("Wirklich alles zurücksetzen? Alle Runden und Ergebnisse werden für alle gelöscht. Die Spielernamen bleiben.")) return;
+  const players = state.players;
+  state = defaultState(); state.players = players; viewRound = null;
+  commit(); toast("Alles zurückgesetzt");
+}
 document.getElementById("statsContent").addEventListener("click", e => {
-  if (e.target.id === "resetAll" && confirm("Wirklich alle Runden und Ergebnisse löschen? Die Spielernamen bleiben.")) {
-    const players = state.players, active = state.active, stocks = state.stocks;
-    state = defaultState(); Object.assign(state, { players, active, stocks }); commit();
-  }
+  if (e.target.id === "resetAll") resetAll();
 });
 
 init();
