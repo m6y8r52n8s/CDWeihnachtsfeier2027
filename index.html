@@ -128,8 +128,9 @@
   #splash .s-line.show { opacity: 1; transform: none; }
   #splash .s-go { opacity: 0; transform: translateY(12px); transition: opacity .8s ease, transform .8s ease;
                   border: none; border-radius: 40px; padding: 16px 44px; font-size: 18px; font-weight: 700;
-                  background: #fff; color: var(--blue-dark); box-shadow: 0 8px 24px rgba(0,0,0,.3); pointer-events: none; }
-  #splash .s-go.show { opacity: 1; transform: none; pointer-events: auto; }
+                  background: #fff; color: var(--blue-dark); box-shadow: 0 8px 24px rgba(0,0,0,.3); touch-action: manipulation; }
+  #splash .s-go.show { opacity: 1; transform: none; }
+  #splash .s-go.instant { opacity: 1; transform: none; transition: none; }
   #splash .s-go:active { transform: scale(.97); }
   .flake { position: absolute; top: -10px; color: #fff; opacity: .6; pointer-events: none;
            animation: fall linear infinite; }
@@ -670,7 +671,8 @@ document.getElementById("statsContent").addEventListener("click", e => {
   // Beim ersten Öffnen kommt der Button mit der zweiten Zeile, danach sofort
   let seen = false;
   try { seen = localStorage.getItem("eisstockSplashSeen") === "1"; } catch (e) {}
-  show(".s-go", seen ? 0 : 2600);
+  if (seen) sp.querySelector(".s-go").classList.add("show", "instant");
+  else show(".s-go", 2600);
   document.getElementById("splashGo").onclick = () => {
     try { localStorage.setItem("eisstockSplashSeen", "1"); } catch (e) {}
     sp.classList.add("hide");
