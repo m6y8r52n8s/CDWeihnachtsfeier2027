@@ -407,10 +407,6 @@ function funFacts() {
   if (win) add("🔥", "Winning Streak", tp(win.r, win.t), `${win.n} Sieg${win.n > 1 ? "e" : ""} am Stück in Runde ${win.ri + 1}`);
   if (lose) add("🥶", "Losing Streak", tp(lose.r, lose.t), `${lose.n} Niederlage${lose.n > 1 ? "n" : ""} am Stück in Runde ${lose.ri + 1}`);
 
-  // Zu-null-Spiele
-  const shut = games.filter(x => (x.g.sa > 0 && x.g.sb === 0) || (x.g.sb > 0 && x.g.sa === 0)).length;
-  add("🧊", "Zu-null-Spiele", `${shut}×`, shut ? "ein Team ging komplett leer aus" : "bisher hat jeder getroffen");
-
   const pt = playerTable();
   const top = (key, fn) => { const m = Math.max(...pt.map(fn)); return { m, names: pt.filter(r => fn(r) === m).map(r => esc(P(r.i))) }; };
 
@@ -421,10 +417,6 @@ function funFacts() {
   // Unentschieden-König
   const dr = top("u", r => r.u);
   if (dr.m > 0) add("🤝", "Unentschieden-König", dr.names.join(", "), `${dr.m}× Remis`);
-
-  // Pechvogel
-  const ls = top("n", r => r.n);
-  if (ls.m > 0) add("🍀", "Pechvogel", ls.names.join(", "), `${ls.m} Niederlagen – nächstes Mal!`);
 
   // Spannendstes Spiel: knappster Ausgang mit den meisten Punkten
   let tight = null;
@@ -673,10 +665,14 @@ document.getElementById("statsContent").addEventListener("click", e => {
     sp.appendChild(f);
   }
   const show = (sel, ms) => setTimeout(() => sp.querySelector(sel).classList.add("show"), ms);
-  show(".l1", 1000);
+  show(".l1", 1200);
   show(".l2", 2600);
-  show(".s-go", 4000);
+  // Beim ersten Öffnen kommt der Button mit der zweiten Zeile, danach sofort
+  let seen = false;
+  try { seen = localStorage.getItem("eisstockSplashSeen") === "1"; } catch (e) {}
+  show(".s-go", seen ? 0 : 2600);
   document.getElementById("splashGo").onclick = () => {
+    try { localStorage.setItem("eisstockSplashSeen", "1"); } catch (e) {}
     sp.classList.add("hide");
     setTimeout(() => sp.remove(), 700);
   };
