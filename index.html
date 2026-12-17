@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Eisstock 2027">
-<meta name="theme-color" content="#0f3d6e">
+<meta name="theme-color" content="#08213d">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -140,6 +140,125 @@
            background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px;
            opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
   .toast.show { opacity: 1; }
+
+  /* ================= Winter-Design (dunkel) ================= */
+  :root {
+    --bg: #08213d; --card: rgba(16,46,78,.88); --ink: #eaf2fb; --muted: #93a9c2;
+    --blue: #5aa9ff; --blue-dark: #cfe4ff; --line: #24496f; --field: #0b2742;
+    --btn: #1e6fd0; --soft: #1a3d62; --gold: #ffd54f;
+    --green: #69f0ae; --red: #ff8a80;
+  }
+  html { background: #08213d; }
+  body { background: transparent; color: var(--ink); }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+    background: radial-gradient(ellipse at 50% 120%, #1e5fa8 0%, #0f3d6e 40%, #08213d 100%); }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  #snow .flake { opacity: .28; }
+  header, main { position: relative; z-index: 1; }
+  header { background: linear-gradient(180deg, rgba(5,22,42,.9), rgba(8,33,61,.4)); border-bottom: 1px solid rgba(255,255,255,.06); }
+  header h1 .gold { color: var(--gold); }
+  .card { background: var(--card); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .players input { background: var(--field); color: var(--ink); border-color: var(--line); }
+  .prow .tog { background: rgba(105,240,174,.15); color: var(--green); }
+  .prow.off .tog { background: rgba(255,82,82,.15); color: var(--red); }
+  .count { color: var(--blue-dark); }
+  .stepper button, .btn { background: var(--btn); }
+  .stepper button:disabled { background: #2a4561; }
+  .btn.secondary { background: var(--soft); color: var(--blue-dark); }
+  .btn.danger { background: rgba(255,82,82,.14); color: var(--red); }
+  .team { background: var(--field); border-color: var(--line); }
+  .badge { background: var(--soft); color: var(--blue-dark); }
+  .badge.running { background: rgba(105,240,174,.15); color: var(--green); }
+  .badge.done { background: #22384f; color: #a9bccf; }
+  .game { background: var(--field); border-color: var(--line); }
+  .game.saved { background: rgba(105,240,174,.07); border-color: rgba(105,240,174,.3); }
+  .mini button { background: var(--soft); color: #fff; }
+  td { border-bottom-color: #1c3d5f; }
+  th { border-bottom-color: var(--line); }
+  tr.first td { background: rgba(255,213,79,.12); }
+  .winner { background: rgba(255,213,79,.12); border: 1px solid rgba(255,213,79,.35); }
+  .winner .big { color: var(--gold); }
+  .fact { background: var(--field); border-color: var(--line); }
+  .round-select button { background: var(--field); color: var(--blue-dark); border-color: var(--line); }
+  .round-select button.active { background: var(--btn); border-color: var(--btn); color: #fff; }
+  nav { background: rgba(6,26,48,.92); border-top-color: var(--line);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  nav button.active { color: var(--gold); }
+  .toast { background: #fff; color: #08213d; }
+  .pod.p1 .block { color: #5a4300; }
+
+  /* ---------- Avatare ---------- */
+  .av { display: inline-flex; align-items: center; justify-content: center; flex: none;
+        width: 26px; height: 26px; border-radius: 50%; font-size: 11px; font-weight: 800; letter-spacing: .02em;
+        box-shadow: 0 0 0 2px #0b2742; vertical-align: middle; }
+  .av.lg { width: 52px; height: 52px; font-size: 18px; box-shadow: 0 0 0 3px rgba(255,255,255,.85), 0 6px 14px rgba(0,0,0,.35); }
+  .tm { display: inline-flex; align-items: center; gap: 8px; }
+  .tm .avs { display: inline-flex; flex: none; }
+  .tm .avs .av + .av { margin-left: -3px; }
+  td .av { width: 22px; height: 22px; font-size: 9.5px; }
+  td .tm { gap: 6px; }
+  .tm .tmn { line-height: 1.3; }
+  .pl { display: inline-flex; align-items: center; gap: 8px; }
+  .prow .av { width: 34px; height: 34px; font-size: 13px; }
+  .avslot { display: inline-flex; flex: none; }
+  .prow.off .avslot { opacity: .35; filter: grayscale(1); }
+  .team .tplayers { margin-top: 6px; }
+  .team .tplayers .tm { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .who .tlab { display: block; font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .pod .av { margin-bottom: 6px; }
+  .winner .tm { justify-content: center; }
+
+  /* ---------- Jetzt auf der Bahn ---------- */
+  .now { border: 2px solid var(--gold); background: linear-gradient(160deg, rgba(255,213,79,.14), rgba(16,46,78,.9));
+         box-shadow: 0 0 0 4px rgba(255,213,79,.08), 0 10px 28px rgba(0,0,0,.35); }
+  .now h2 { color: var(--gold); display: flex; justify-content: space-between; align-items: center; }
+  .now h2 small { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .now .game { background: rgba(8,33,61,.6); border: none; margin-bottom: 0; }
+  .now .grow { padding: 8px 0; }
+  .now .tm { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .now .tm .tmn { font-size: 16px; font-weight: 600; }
+  .now .mini button { width: 46px; height: 46px; font-size: 24px; background: var(--btn); }
+  .now .mini .val { font-size: 30px; min-width: 34px; }
+  .now .vs { text-align: center; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .2em; margin: 2px 0; }
+  .now .next { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .game.cur { border: 1px dashed var(--gold); }
+  .game.cur .ghead span:last-child { color: var(--gold); font-weight: 700; }
+
+  /* ---------- Auslosung ---------- */
+  .teams.spin .team { animation: shake .16s linear infinite; }
+  .teams.spin .tplayers { filter: blur(.4px); opacity: .85; }
+  @keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-2px) rotate(-.6deg) } 75% { transform: translateX(2px) rotate(.6deg) } }
+  .teams.reveal .team { animation: pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+  .teams.reveal .team:nth-child(2) { animation-delay: .08s } .teams.reveal .team:nth-child(3) { animation-delay: .16s }
+  .teams.reveal .team:nth-child(4) { animation-delay: .24s }
+  @keyframes pop { from { transform: scale(.7); opacity: 0 } to { transform: none; opacity: 1 } }
+
+  /* ---------- Konfetti & Siegerehrung ---------- */
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+  .conf { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; opacity: .95;
+          animation: confall linear forwards; }
+  @keyframes confall { to { transform: translateY(115vh) rotate(720deg); opacity: .9; } }
+  #celebrate { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center;
+               background: rgba(4,16,30,.88); opacity: 0; pointer-events: none; transition: opacity .35s ease; padding: 24px; }
+  #celebrate.show { opacity: 1; pointer-events: auto; }
+  #celebrate .box { text-align: center; color: #fff; transform: scale(.8); transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
+  #celebrate.show .box { transform: none; }
+  #celebrate .trophy { font-size: 64px; }
+  #celebrate .t1 { font-size: 14px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  #celebrate .t2 { font-size: 26px; font-weight: 800; color: var(--gold); margin-top: 10px; line-height: 1.3; }
+  #celebrate .avrow { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  #celebrate .tap { font-size: 12px; color: var(--muted); margin-top: 22px; }
+  /* ---------- Eigene Rückfrage ---------- */
+  #ask { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center;
+         background: rgba(4,16,30,.75); padding: 24px; }
+  #ask.show { display: flex; }
+  #ask .box { background: #10304f; border: 1px solid var(--line); border-radius: 18px; padding: 20px; max-width: 340px; width: 100%;
+              box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+  #ask .msg { font-size: 16px; line-height: 1.4; }
+  #ask .row { display: flex; gap: 8px; margin-top: 16px; }
+  #ask .row .btn { margin-top: 0; }
+  #ask .btn.danger { background: #c62828; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .conf, .teams.spin .team { animation: none; display: none; } }
 </style>
 </head>
 <body>
@@ -153,8 +272,12 @@
   <button class="s-go" id="splashGo">Los geht's</button>
 </div>
 
+<div id="snow"></div>
+<div id="fx"></div>
+<div id="ask"><div class="box"><div class="msg" id="askMsg"></div><div class="row"><button class="btn secondary" id="askNo">Abbrechen</button><button class="btn danger" id="askYes">OK</button></div></div></div>
+<div id="celebrate"><div class="box" id="celebrateBox"></div></div>
 <header>
-  <h1>🥌 CD Weihnachtsfeier 2027<br>Eisstockschießen</h1>
+  <h1>🥌 CD Weihnachtsfeier 2027<br><span class="gold">Eisstockschießen</span></h1>
   <div class="sub"><span class="dot" id="syncDot"></span><span id="syncText">Verbinde …</span></div>
 </header>
 
@@ -252,7 +375,14 @@ async function init() {
       setSync(true, "Live – alle sehen denselben Stand");
       sb.channel("eisstock").on("postgres_changes",
         { event: "*", schema: "public", table: TABLE, filter: `id=eq.${ROW_ID}` },
-        payload => { if (payload.new && payload.new.data) { state = payload.new.data; normalize(); render(); } }
+        payload => { if (payload.new && payload.new.data) {
+          const before = finishedCount(state), wasFinished = state.rounds.map(r => r.status === "finished");
+          state = payload.new.data; normalize(); render();
+          if (finishedCount(state) > before) {
+            const ri = state.rounds.findIndex((r, i) => r.status === "finished" && !wasFinished[i]);
+            if (ri >= 0 && !document.getElementById("celebrate").classList.contains("show")) celebrate(ri);
+          }
+        } }
       ).subscribe();
     }
   } else {
@@ -284,6 +414,18 @@ const teamName = (r, t) => `${TEAM_LABELS[t]}`;
 const teamPlayers = (r, t) => { const n = r.teams[t].map(P); return n.length > 2 ? n.slice(0,-1).join(", ") + " & " + n[n.length-1] : n.join(" & "); };
 const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 const currentRound = () => state.rounds[state.rounds.length-1];
+/* Feste Farbe pro Person (nach Platz in der Spielerliste, bleibt den ganzen Abend gleich) */
+const AV_COLORS = [["#e53935","#fff"],["#1e88e5","#fff"],["#43a047","#fff"],["#fb8c00","#1b1b1b"],
+                   ["#8e24aa","#fff"],["#00acc1","#06222b"],["#8d6e63","#fff"],["#c0ca33","#1f2400"]];
+function initials(name) {
+  const w = String(name).replace(/\./g, "").trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return "?";
+  return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
+}
+const av = (i, cls = "") => { const [bg, fg] = AV_COLORS[i % AV_COLORS.length];
+  return `<span class="av ${cls}" style="background:${bg};color:${fg}">${esc(initials(P(i)))}</span>`; };
+const pHTML = i => `<span class="pl">${av(i)}<span>${esc(P(i))}</span></span>`;
+const teamHTML = (r, t) => `<span class="tm"><span class="avs">${r.teams[t].map(i => av(i)).join("")}</span><span class="tmn">${esc(teamPlayers(r, t))}</span></span>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 
 function toast(msg) {
@@ -452,11 +594,13 @@ function renderSetup() {
         if (state.active[i] && activeIdx().length <= 4) { toast("Mindestens 4 Spieler nötig"); return; }
         state.active[i] = !state.active[i]; commit();
       });
-      row.append(inp, tog); box.appendChild(row);
+      const a = document.createElement("span"); a.className = "avslot";
+      row.append(a, inp, tog); box.appendChild(row);
     }
   }
   [...box.children].forEach((row, i) => {
-    const inp = row.firstChild, tog = row.lastChild;
+    const a = row.children[0], inp = row.children[1], tog = row.lastChild;
+    a.innerHTML = av(i);
     if (document.activeElement !== inp) inp.value = state.players[i];
     row.classList.toggle("off", !state.active[i]);
     tog.textContent = state.active[i] ? "✓" : "✕";
@@ -492,7 +636,7 @@ function renderSetup() {
       : "Ein Klick mischt alle anwesenden Spieler neu – niemand bekommt einen Partner, mit dem er schon gespielt hat.";
   }
   teamsBox.innerHTML = (cur && cur.status !== "finished")
-    ? `<div class="teams">${cur.teams.map((_, t) => `<div class="team"><div class="tname">${teamName(cur,t)}</div><div class="tplayers">${esc(teamPlayers(cur,t))}</div></div>`).join("")}</div>`
+    ? `<div class="teams">${cur.teams.map((_, t) => `<div class="team"><div class="tname">${teamName(cur,t)}</div><div class="tplayers">${teamHTML(cur,t)}</div></div>`).join("")}</div>`
     : "";
 }
 
@@ -516,29 +660,43 @@ function renderRound() {
               : r.status === "finished" ? `<span class="badge done">beendet</span>`
               : `<span class="badge">ausgelost</span>`;
   html += `<div class="card"><h2>Runde ${ri+1} ${badge}</h2>
-    <div class="teams">${r.teams.map((_, t) => `<div class="team"><div class="tname">${teamName(r,t)}</div><div class="tplayers">${esc(teamPlayers(r,t))}</div></div>`).join("")}</div>
+    <div class="teams">${r.teams.map((_, t) => `<div class="team"><div class="tname">${teamName(r,t)}</div><div class="tplayers">${teamHTML(r,t)}</div></div>`).join("")}</div>
     ${r.status === "drawn" && isCurrent ? `<button class="btn" id="startRound">▶ Runde starten</button>
       <p class="hint" style="margin:8px 0 0">Beim Start wird ausgelost, in welcher Reihenfolge jedes Team gegen jedes spielt (${gamesPerRound(r.teams.length)} Spiele).</p>` : ""}
   </div>`;
 
   if (r.games && r.games.length) {
-    const max = state.stocks, editable = r.status === "running";
+    const editable = r.status === "running";
     const done = r.games.filter(g => g.saved).length;
-    html += `<div class="card"><h2>Spielplan · ${done}/${r.games.length} gespielt</h2>`;
-    r.games.forEach((g, gi) => {
-      html += `<div class="game ${g.saved ? "saved" : ""}">
-        <div class="ghead"><span>Spiel ${gi+1}</span><span>${g.saved ? "✓ gewertet" : ""}</span></div>
-        ${[["a","sa"],["b","sb"]].map(([k, s]) => `<div class="grow">
-          <div class="who"><b>${teamName(r, g[k])}</b> · ${esc(teamPlayers(r, g[k]))}</div>
+    const curIdx = editable ? r.games.findIndex(g => !g.saved) : -1;
+    const gameHTML = (g, gi, big) => `<div class="game ${g.saved ? "saved" : ""} ${!big && gi === curIdx ? "cur" : ""}">
+        ${big ? "" : `<div class="ghead"><span>Spiel ${gi+1}</span><span>${g.saved ? "✓ gewertet" : gi === curIdx ? "▲ jetzt auf der Bahn" : "offen"}</span></div>`}
+        ${[["a","sa"],["b","sb"]].map(([k, s], idx) => `${big && idx === 1 ? `<div class="vs">VS</div>` : ""}<div class="grow">
+          <div class="who"><span class="tlab">${teamName(r, g[k])}</span>${teamHTML(r, g[k])}</div>
           <div class="mini">
-            ${editable && !g.saved ? `<button data-g="${gi}" data-s="${s}" data-d="-1">−</button>` : ""}
-            <span class="val">${g[s]}</span>
-            ${editable && !g.saved ? `<button data-g="${gi}" data-s="${s}" data-d="1">+</button>` : ""}
+            ${big && !g.saved ? `<button data-g="${gi}" data-s="${s}" data-d="-1">−</button>` : ""}
+            <span class="val">${!big && !g.saved ? "–" : g[s]}</span>
+            ${big && !g.saved ? `<button data-g="${gi}" data-s="${s}" data-d="1">+</button>` : ""}
           </div></div>`).join("")}
-        ${editable ? `<div class="gfoot">${g.saved
+        ${editable && (g.saved || big) ? `<div class="gfoot">${g.saved
             ? `<button class="btn secondary" data-edit="${gi}">Korrigieren</button>`
             : `<button class="btn" data-save="${gi}">Ergebnis werten</button>`}</div>` : ""}
       </div>`;
+    if (curIdx >= 0) {
+      const nxt = r.games.findIndex((g, i) => i > curIdx && !g.saved);
+      html += `<div class="card now"><h2>🥌 Jetzt auf der Bahn <small>Spiel ${curIdx+1} von ${r.games.length}</small></h2>
+        ${gameHTML(r.games[curIdx], curIdx, true)}
+        ${nxt >= 0 ? `<div class="next">Danach: ${esc(teamPlayers(r, r.games[nxt].a))} vs. ${esc(teamPlayers(r, r.games[nxt].b))}</div>`
+                   : `<div class="next">Das ist das letzte Spiel dieser Runde.</div>`}</div>`;
+    } else if (editable) {
+      html += `<div class="card now"><h2>✅ Alle Spiele gewertet</h2><p class="hint" style="margin:0">Jetzt unten „Runde beenden“ tippen.</p></div>`;
+    }
+    html += `<div class="card"><h2>Spielplan · ${done}/${r.games.length} gespielt</h2>`;
+    r.games.forEach((g, gi) => {
+      if (gi === curIdx) {
+        html += `<div class="game cur"><div class="ghead"><span>Spiel ${gi+1}</span><span>▲ jetzt auf der Bahn</span></div>
+          <div class="who">${teamHTML(r, g.a)}</div><div class="vs" style="font-size:11px;color:var(--muted);margin:4px 0">vs.</div><div class="who">${teamHTML(r, g.b)}</div></div>`;
+      } else html += gameHTML(g, gi, false);
     });
     html += `</div>`;
 
@@ -547,12 +705,12 @@ function renderRound() {
       const w = tbl[0];
       const tie = tbl[1] && tbl[1].pts === w.pts && (tbl[1].plus-tbl[1].minus) === (w.plus-w.minus) && tbl[1].plus === w.plus;
       html += `<div class="winner">🏆 Rundensieger${tie ? " (geteilt)" : ""}<div class="big">${tie
-        ? tbl.filter(x => x.pts === w.pts && x.plus-x.minus === w.plus-w.minus && x.plus === w.plus).map(x => esc(teamPlayers(r, x.t))).join(" / ")
-        : esc(teamPlayers(r, w.t))}</div></div>`;
+        ? tbl.filter(x => x.pts === w.pts && x.plus-x.minus === w.plus-w.minus && x.plus === w.plus).map(x => teamHTML(r, x.t)).join("<br>")
+        : teamHTML(r, w.t)}</div></div>`;
     }
     html += `<div class="card"><h2>Tabelle Runde ${ri+1}</h2><table>
       <tr><th>#</th><th>Team</th><th class="n">Sp</th><th class="n">S-U-N</th><th class="n">Stöcke</th><th class="n">Pkt</th></tr>
-      ${tbl.map((x, i) => `<tr class="${i===0 && done ? "first" : ""}"><td>${i+1}</td><td>${esc(teamPlayers(r, x.t))}</td>
+      ${tbl.map((x, i) => `<tr class="${i===0 && done ? "first" : ""}"><td>${i+1}</td><td>${teamHTML(r, x.t)}</td>
         <td class="n">${x.sp}</td><td class="n">${x.s}-${x.u}-${x.n}</td><td class="n">${diff(x)}</td><td class="n pts">${x.pts}</td></tr>`).join("")}
     </table></div>`;
 
@@ -576,7 +734,7 @@ function renderStats() {
   }
   const pt = playerTable();
   const podium = [pt[1], pt[0], pt[2]].map((x, k) => x ? `<div class="pod p${[2,1,3][k]}">
-      <div class="pname">${esc(P(x.i))}</div><div class="ppts">${x.pts} Pkt · ${x.plus-x.minus >= 0 ? "+" : ""}${x.plus-x.minus}</div>
+      ${av(x.i, "lg")}<div class="pname">${esc(P(x.i))}</div><div class="ppts">${x.pts} Pkt · ${x.plus-x.minus >= 0 ? "+" : ""}${x.plus-x.minus}</div>
       <div class="block">${[2,1,3][k]}</div></div>` : "").join("");
 
   const bt = bestTeams().slice(0, 5);
@@ -587,16 +745,51 @@ function renderStats() {
     <div class="card"><h2>Einzelspieler – alle Runden</h2>
       <p class="hint">3 Punkte pro Sieg, 1 pro Unentschieden. Bei Gleichstand zählt das Stockverhältnis.</p>
       <table><tr><th>#</th><th>Spieler</th><th class="n">Sp</th><th class="n">S-U-N</th><th class="n">Stöcke</th><th class="n">Pkt</th></tr>
-      ${pt.map((x, i) => `<tr class="${i===0?"first":""}"><td>${i+1}</td><td>${esc(P(x.i))}</td><td class="n">${x.sp}</td>
+      ${pt.map((x, i) => `<tr class="${i===0?"first":""}"><td>${i+1}</td><td>${pHTML(x.i)}</td><td class="n">${x.sp}</td>
         <td class="n">${x.s}-${x.u}-${x.n}</td><td class="n">${diff(x)}</td><td class="n pts">${x.pts}</td></tr>`).join("")}
       </table></div>
     <div class="card"><h2>Beste Teams – über alle Runden</h2>
       <table><tr><th>#</th><th>Team</th><th class="n">Runde</th><th class="n">Stöcke</th><th class="n">Pkt</th></tr>
-      ${bt.map((x, i) => `<tr class="${i===0?"first":""}"><td>${i+1}</td><td>${esc(teamPlayers(x.r, x.t))}</td>
+      ${bt.map((x, i) => `<tr class="${i===0?"first":""}"><td>${i+1}</td><td>${teamHTML(x.r, x.t)}</td>
         <td class="n">${x.ri+1}</td><td class="n">${diff(x)}</td><td class="n pts">${x.pts}</td></tr>`).join("")}
       </table></div>
     ${RESET_HTML}`;
 }
+
+/* ---------- Konfetti & Siegerehrung ---------- */
+function confetti(n = 140) {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fx = document.getElementById("fx");
+  const cols = ["#ffd54f", "#ffffff", "#5aa9ff", ...AV_COLORS.map(c => c[0])];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "conf";
+    c.style.left = Math.random() * 100 + "%";
+    c.style.background = cols[Math.floor(Math.random() * cols.length)];
+    c.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
+    c.style.animationDelay = (Math.random() * .6) + "s";
+    c.style.transform = `rotate(${Math.random() * 360}deg)`;
+    if (Math.random() < .3) { c.style.width = "8px"; c.style.height = "8px"; c.style.borderRadius = "50%"; }
+    fx.appendChild(c);
+    setTimeout(() => c.remove(), 5200);
+  }
+}
+function celebrate(ri) {
+  const r = state.rounds[ri]; if (!r || !r.games.some(g => g.saved)) return;
+  const tbl = teamTable(r), w = tbl[0];
+  const winners = tbl.filter(x => x.pts === w.pts && x.plus - x.minus === w.plus - w.minus && x.plus === w.plus);
+  const ids = winners.flatMap(x => r.teams[x.t]);
+  document.getElementById("celebrateBox").innerHTML = `<div class="trophy">🏆</div>
+    <div class="t1">Rundensieger Runde ${ri + 1}${winners.length > 1 ? " (geteilt)" : ""}</div>
+    <div class="avrow">${ids.map(i => av(i, "lg")).join("")}</div>
+    <div class="t2">${winners.map(x => esc(teamPlayers(r, x.t))).join("<br>")}</div>
+    <div class="tap">${w.pts} Punkte · Antippen zum Schließen</div>`;
+  const el = document.getElementById("celebrate"); el.classList.add("show");
+  confetti();
+  clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove("show"), 6000);
+}
+document.getElementById("celebrate").onclick = e => e.currentTarget.classList.remove("show");
+const finishedCount = st => st.rounds.filter(r => r.status === "finished").length;
+let podiumConfettiFor = -1;
 
 /* ---------- Aktionen ---------- */
 document.querySelector("nav").addEventListener("click", e => {
@@ -605,12 +798,30 @@ document.querySelector("nav").addEventListener("click", e => {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + b.dataset.page));
   if (b.dataset.page === "round") viewRound = null;
   render(); window.scrollTo(0, 0);
+  if (b.dataset.page === "stats" && state.rounds.some(r => r.games && r.games.some(g => g.saved))
+      && finishedCount(state) !== podiumConfettiFor) { podiumConfettiFor = finishedCount(state); setTimeout(() => confetti(90), 250); }
 });
 
 document.getElementById("stockMinus").onclick = () => { state.stocks = Math.max(1, state.stocks - 1); commit(); };
 document.getElementById("stockPlus").onclick = () => { state.stocks = Math.min(12, state.stocks + 1); commit(); };
 
+let drawing = false;
 document.getElementById("drawBtn").onclick = () => {
+  if (drawing) return;
+  drawing = true;
+  const btn = document.getElementById("drawBtn"), box = document.getElementById("drawTeams");
+  btn.disabled = true; btn.textContent = "🎲 Wird ausgelost …";
+  const ids = activeIdx(), sizes = teamSizes(ids.length);
+  const tick = () => {
+    const p = shuffle(ids); let pos = 0;
+    const fake = { teams: sizes.map(sz => { const t = p.slice(pos, pos + sz); pos += sz; return t; }) };
+    box.innerHTML = `<div class="teams spin">${fake.teams.map((_, t) => `<div class="team"><div class="tname">${TEAM_LABELS[t]}</div><div class="tplayers">${teamHTML(fake, t)}</div></div>`).join("")}</div>`;
+  };
+  tick(); const h = setInterval(tick, 90);
+  setTimeout(() => { clearInterval(h); drawing = false; doDraw();
+    const t = document.querySelector("#drawTeams .teams"); if (t) t.classList.add("reveal"); }, 1400);
+};
+function doDraw() {
   const cur = currentRound();
   if (cur && cur.status === "drawn") {
     cur.teams = drawTeams(state.rounds.length - 1);
@@ -618,6 +829,7 @@ document.getElementById("drawBtn").onclick = () => {
     state.rounds.push({ teams: drawTeams(-1), status: "drawn", games: [] });
   }
   commit(); toast("Teams ausgelost");
+  if (navigator.vibrate) navigator.vibrate(30);
 };
 
 document.getElementById("roundContent").addEventListener("click", e => {
@@ -630,9 +842,11 @@ document.getElementById("roundContent").addEventListener("click", e => {
     }
     r.games = drawSchedule(r.teams.length); r.status = "running"; commit(); toast("Runde gestartet"); return; }
   if (b.id === "endRound") {
-    const open = r.games.filter(g => !g.saved).length;
-    if (open && !confirm(`${open} Spiel(e) sind noch nicht gewertet. Runde trotzdem beenden?`)) return;
-    r.status = "finished"; commit(); return;
+    const open = r.games.filter(g => !g.saved).length, ri = viewRound;
+    const finish = () => { state.rounds[ri].status = "finished"; commit(); celebrate(ri); };
+    if (open) ask(`${open} Spiel(e) sind noch nicht gewertet. Runde trotzdem beenden?`, "Beenden", finish);
+    else finish();
+    return;
   }
   if (b.id === "reopenRound") { r.status = "running"; commit(); return; }
   if (b.dataset.g !== undefined) {
@@ -644,15 +858,41 @@ document.getElementById("roundContent").addEventListener("click", e => {
   if (b.dataset.edit !== undefined) { r.games[+b.dataset.edit].saved = false; commit(); return; }
 });
 
+/* Eigene Rückfrage statt Browser-Dialog (funktioniert auch in Vorschauen und als Home-Bildschirm-App) */
+function ask(msg, okLabel, onYes) {
+  const el = document.getElementById("ask");
+  document.getElementById("askMsg").textContent = msg;
+  const yes = document.getElementById("askYes"), no = document.getElementById("askNo");
+  yes.textContent = okLabel;
+  const close = () => el.classList.remove("show");
+  yes.onclick = () => { close(); onYes(); };
+  no.onclick = close;
+  el.onclick = e => { if (e.target === el) close(); };
+  el.classList.add("show");
+}
 function resetAll() {
-  if (!confirm("Wirklich alles zurücksetzen? Alle Runden und Ergebnisse werden für alle gelöscht. Die Spielernamen bleiben.")) return;
-  const players = state.players;
-  state = defaultState(); state.players = players; viewRound = null;
-  commit(); toast("Alles zurückgesetzt");
+  ask("Wirklich alles zurücksetzen? Alle Runden und Ergebnisse werden für alle gelöscht. Die Spielernamen bleiben.", "Zurücksetzen", () => {
+    const players = state.players;
+    state = defaultState(); state.players = players; viewRound = null;
+    commit(); toast("Alles zurückgesetzt");
+  });
 }
 document.getElementById("statsContent").addEventListener("click", e => {
   if (e.target.id === "resetAll") resetAll();
 });
+
+/* ---------- Leichter Schneefall im Hintergrund ---------- */
+(function snow() {
+  const sn = document.getElementById("snow");
+  for (let i = 0; i < 18; i++) {
+    const f = document.createElement("div"); f.className = "flake"; f.textContent = "❄";
+    f.style.left = Math.random() * 100 + "%";
+    f.style.fontSize = (8 + Math.random() * 10) + "px";
+    f.style.animationDuration = (10 + Math.random() * 12) + "s";
+    f.style.animationDelay = (-Math.random() * 20) + "s";
+    sn.appendChild(f);
+  }
+})();
 
 /* ---------- Startseite: Texte nacheinander einblenden ---------- */
 (function splash() {
